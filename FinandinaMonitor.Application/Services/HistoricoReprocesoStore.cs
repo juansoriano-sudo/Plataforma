@@ -95,11 +95,11 @@ namespace FinandinaMonitor.Application.Services
                 .ToList();
         }
 
-        public bool FueReprocesadoRecientemente(long idSolicitud, TimeSpan ventana, out string? usuarioAnterior)
+        public bool FueReprocesadoRecientemente(long idSolicitud, string tipoReproceso, TimeSpan ventana, out string? usuarioAnterior)
         {
             var ahora = HoraLocal.Ahora;
             var anterior = _items.Values
-                .Where(i => i.IdSolicitud == idSolicitud && (ahora - i.FechaReproceso) < ventana)
+                .Where(i => i.IdSolicitud == idSolicitud && i.TipoReproceso == tipoReproceso && (ahora - i.FechaReproceso) < ventana)
                 .OrderByDescending(i => i.FechaReproceso)
                 .FirstOrDefault();
 

@@ -1037,9 +1037,9 @@ namespace FinandinaMonitor.UI.Components.Pages
             {
                 var idSolicitud = item.Solicitud.IdSolicitud;
 
-                if (HistoricoReprocesoStore.FueReprocesadoRecientemente(idSolicitud, VentanaAntiDuplicadoReproceso, out _))
+                if (HistoricoReprocesoStore.FueReprocesadoRecientemente(idSolicitud, "Simple", VentanaAntiDuplicadoReproceso, out _))
                 {
-                    item.EstadoReproceso = "Omitido: esta solicitud ya se reprocesó hace poco (posible duplicado)";
+                    item.EstadoReproceso = "Omitido: esta solicitud ya se reprocesó (simple) hace poco (posible duplicado)";
                     item.IsSelected = false;
                     omitidos++;
                     await ActividadLogger.RegistrarAsync(UsuarioActual, "Reproceso omitido (duplicado)", $"IdSolicitud={idSolicitud}");
@@ -1181,9 +1181,9 @@ namespace FinandinaMonitor.UI.Components.Pages
             {
                 var idSolicitud = item.Solicitud.IdSolicitud;
 
-                if (HistoricoReprocesoStore.FueReprocesadoRecientemente(idSolicitud, VentanaAntiDuplicadoReproceso, out _))
+                if (HistoricoReprocesoStore.FueReprocesadoRecientemente(idSolicitud, "Avanzado", VentanaAntiDuplicadoReproceso, out _))
                 {
-                    item.EstadoReproceso = "Omitido: esta solicitud ya se reprocesó hace poco (posible duplicado)";
+                    item.EstadoReproceso = "Omitido: esta solicitud ya se reprocesó (avanzado) hace poco (posible duplicado)";
                     item.IsSelected = false;
                     omitidos++;
                     await ActividadLogger.RegistrarAsync(UsuarioActual, "Reproceso avanzado omitido (duplicado)", $"IdSolicitud={idSolicitud}");
