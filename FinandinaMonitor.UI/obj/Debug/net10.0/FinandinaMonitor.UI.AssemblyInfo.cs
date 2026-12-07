@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FinandinaMonitor.UI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c664cb1f43d48b9d09c247909211d34df309def9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+708787c4d34afda58248f5dcef1009a6e60f3adb")]
 [assembly: System.Reflection.AssemblyProductAttribute("FinandinaMonitor.UI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FinandinaMonitor.UI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

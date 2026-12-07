@@ -57,6 +57,11 @@ namespace FinandinaMonitor.UI.Components.Pages
         public IAlertaMonitoreoStore AlertaMonitoreoStore { get; set; } = default!;
 
         [Inject]
+        public IDisponibilidadServiciosStore DisponibilidadServiciosStore { get; set; } = default!;
+
+        protected IReadOnlyList<EstadoServicioExterno> EstadosServiciosExternos => DisponibilidadServiciosStore.ObtenerEstados();
+
+        [Inject]
         public IJSRuntime JSRuntime { get; set; } = default!;
 
         [Inject]
@@ -88,6 +93,7 @@ namespace FinandinaMonitor.UI.Components.Pages
 
         private Timer? _refreshTimer;
         private Timer? _alertaRefreshTimer;
+        private Timer? _disponibilidadRefreshTimer;
 
         protected List<SolicitudItemViewModel> Solicitudes100_70 { get; set; } = new();
         protected List<SolicitudItemViewModel> Solicitudes1000_70 { get; set; } = new();
@@ -225,6 +231,9 @@ namespace FinandinaMonitor.UI.Components.Pages
 
         protected const int UmbralColaAlta = 10;
         protected bool ColaAlta => Solicitudes100_70.Count > UmbralColaAlta;
+        protected List<EstadoServicioExterno> ServiciosCaidos => EstadosServiciosExternos.Where(s => !s.Disponible).ToList();
+        protected bool HayServicioExternoCaido => ServiciosCaidos.Any();
+        protected bool HayNovedad => ColaAlta || HayServicioExternoCaido;
 
         protected int SelectedCount => CurrentSolicitudes.Count(s => s.IsSelected);
         protected bool IsAllSelected => FilteredSolicitudes.Any() && FilteredSolicitudes.All(s => s.IsSelected);
@@ -272,6 +281,11 @@ namespace FinandinaMonitor.UI.Components.Pages
                     }
                 });
             }, null, TimeSpan.FromSeconds(15), TimeSpan.FromSeconds(15));
+
+            _disponibilidadRefreshTimer = new Timer(_ =>
+            {
+                InvokeAsync(StateHasChanged);
+            }, null, TimeSpan.FromSeconds(20), TimeSpan.FromSeconds(20));
         }
 
         protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -291,6 +305,7 @@ namespace FinandinaMonitor.UI.Components.Pages
         {
             _refreshTimer?.Dispose();
             _alertaRefreshTimer?.Dispose();
+            _disponibilidadRefreshTimer?.Dispose();
         }
 
         protected List<Usuario> Usuarios { get; set; } = new();

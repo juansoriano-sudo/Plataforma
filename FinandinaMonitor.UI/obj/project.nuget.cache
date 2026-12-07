@@ -1,13 +1,13 @@
 {
   "version": 2,
-  "dgSpecHash": "jzuvum0NNR4=",
+  "dgSpecHash": "vWb1e7EY50U=",
   "success": true,
   "projectFilePath": "C:\\Users\\juasorc\\Documents\\BOTS\\Plataforma\\FinandinaMonitor.UI\\FinandinaMonitor.UI.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\juasorc\\.nuget\\packages\\azure.core\\1.35.0\\azure.core.1.35.0.nupkg.sha512",
     "C:\\Users\\juasorc\\.nuget\\packages\\azure.identity\\1.10.3\\azure.identity.1.10.3.nupkg.sha512",
     "C:\\Users\\juasorc\\.nuget\\packages\\dapper\\2.1.79\\dapper.2.1.79.nupkg.sha512",
-    "C:\\Users\\juasorc\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\10.0.8\\microsoft.aspnetcore.app.internal.assets.10.0.8.nupkg.sha512",
+    "C:\\Users\\juasorc\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\10.0.15\\microsoft.aspnetcore.app.internal.assets.10.0.15.nupkg.sha512",
     "C:\\Users\\juasorc\\.nuget\\packages\\microsoft.bcl.asyncinterfaces\\1.1.1\\microsoft.bcl.asyncinterfaces.1.1.1.nupkg.sha512",
     "C:\\Users\\juasorc\\.nuget\\packages\\microsoft.data.sqlclient\\5.2.0\\microsoft.data.sqlclient.5.2.0.nupkg.sha512",
     "C:\\Users\\juasorc\\.nuget\\packages\\microsoft.data.sqlclient.sni.runtime\\5.2.0\\microsoft.data.sqlclient.sni.runtime.5.2.0.nupkg.sha512",

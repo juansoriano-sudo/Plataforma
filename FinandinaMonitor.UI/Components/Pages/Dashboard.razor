@@ -70,10 +70,18 @@
 
     @if (!IsLoading)
     {
-        <div class="monitor-banner @(ColaAlta ? "monitor-banner-warning" : "monitor-banner-ok")">
-            @if (ColaAlta)
+        <div class="monitor-banner @(HayNovedad ? "monitor-banner-warning" : "monitor-banner-ok")">
+            @if (ColaAlta && HayServicioExternoCaido)
+            {
+                <span>⚠ Muchas firmas detenidas y hay servicios externos caídos, por favor validar.</span>
+            }
+            else if (ColaAlta)
             {
                 <span>⚠ Muchas firmas detenidas, por favor validar.</span>
+            }
+            else if (HayServicioExternoCaido)
+            {
+                <span>⚠ Servicio(s) externo(s) caído(s): @string.Join(", ", ServiciosCaidos.Select(s => s.Nombre))</span>
             }
             else
             {
@@ -84,6 +92,25 @@
                 <span class="monitor-banner-hora">Última actualización: @UltimaActualizacion.Value.ToString("dd/MM/yyyy HH:mm:ss")</span>
             }
         </div>
+    }
+
+    @if (EstadosServiciosExternos.Any())
+    {
+        <section class="servicios-externos-seccion">
+            <h4 class="servicios-externos-titulo">Estado de APIs Externas</h4>
+            <div class="servicios-externos-panel">
+                @foreach (var servicio in EstadosServiciosExternos)
+                {
+                    <div class="servicio-externo-pill @(servicio.Disponible ? "servicio-ok" : "servicio-caido")" title="@(servicio.UltimoError ?? "Disponible")">
+                        <span class="servicio-dot"></span>
+                        <div class="servicio-info">
+                            <span class="servicio-nombre">@servicio.Nombre</span>
+                            <span class="servicio-latencia">@(servicio.Disponible ? $"{servicio.TiempoRespuestaMs} ms" : "No disponible")</span>
+                        </div>
+                    </div>
+                }
+            </div>
+        </section>
     }
 
     @if (AlertasActivas.Any())

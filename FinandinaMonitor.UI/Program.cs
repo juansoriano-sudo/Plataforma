@@ -50,6 +50,10 @@ builder.Services.AddHostedService<HistoricoVerificacionBackgroundService>();
 builder.Services.AddSingleton<IAlertaMonitoreoStore, AlertaMonitoreoStore>();
 builder.Services.AddHostedService<AlertaMonitoreoBackgroundService>();
 
+// Disponibilidad de servicios externos (solo TCP, sin peticiones HTTP): almacén en memoria + verificación en segundo plano
+builder.Services.AddSingleton<IDisponibilidadServiciosStore, DisponibilidadServiciosStore>();
+builder.Services.AddHostedService<DisponibilidadServiciosBackgroundService>();
+
 // Timeout generoso: alguna de estas APIs puede tardar varios minutos en responder
 var apiClientTimeout = TimeSpan.FromMinutes(3);
 
